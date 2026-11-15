@@ -1,0 +1,3 @@
+{ "name": "Scolaris — Gestion scolaire", "short_name": "Scolaris", "start_url": "/", "display": "standalone",
+  "background_color": "#F2EDE3", "theme_color": "#0E1E3D", "lang": "fr",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }] }

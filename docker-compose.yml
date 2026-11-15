@@ -1,0 +1,22 @@
+# Déploiement autonome (VPS, serveur Nextcloud/Docker, poste local) : application + PostgreSQL
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: scolaris
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me}
+      POSTGRES_DB: scolaris
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U scolaris"], interval: 5s, retries: 10 }
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgres://scolaris:${DB_PASSWORD:-change-me}@db:5432/scolaris
+      JWT_SECRET: ${JWT_SECRET:-remplacer-par-une-longue-chaine-aleatoire}
+      PORT: 3000
+    ports: ["3000:3000"]
+volumes:
+  pgdata:
