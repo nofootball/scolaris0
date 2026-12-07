@@ -54,7 +54,6 @@ export function Login({ onLogin }) {
             {DEMO.map(([k, l]) => <button key={k} type="button" onClick={() => fill(k)}><b>{l}</b><span className="muted">{k}@</span></button>)}
           </div>
           <button type="button" className="btn ghost sm mt8" style={{ width: '100%', justifyContent: 'center' }} onClick={() => fill('superadmin')}>Super administrateur de la plateforme</button>
-          <p className="small muted" style={{ margin: '10px 0 0' }}>Mot de passe temporaire : <span className="mono">Demo@2026</span> — données fictives.</p>
         </div>
         <p className="small mt16">Nouvelle famille ? <Link to="/preinscription">Remplir le formulaire de pré-inscription →</Link></p>
       </div>
